@@ -1,0 +1,21 @@
+version: "3.9"
+
+# Puente hardware VigilOS_Cursor — NO usar puerto 8080 (reservado para Antigravity)
+services:
+  local_hardware_bridge:
+    image: python:3.11-slim
+    container_name: vigilos_cursor_bridge
+    env_file:
+      - .env
+    environment:
+      - HIK_CAM_IP=${HIK_CAM_IP:-192.168.1.10}
+      - HIK_DOOR_IP=${HIK_DOOR_IP:-192.168.1.11}
+      - HIK_USER=${HIK_USER:-admin}
+      - HIK_PASS=${HIK_PASS:-}
+    volumes:
+      - ./bridge:/app
+    working_dir: /app
+    ports:
+      - "8081:8080"
+    command: sh -c "pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8080"
+    restart: unless-stopped

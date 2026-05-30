@@ -1,0 +1,52 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: vigilos-backend-cursor
+  annotations:
+    run.googleapis.com/project: gen-lang-client-0762917046
+    run.googleapis.com/region: us-central1
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: "2"
+    spec:
+      containers:
+        - image: us-central1-docker.pkg.dev/gen-lang-client-0762917046/cloud-run-source-deploy/vigilos-backend-cursor:latest
+          ports:
+            - containerPort: 8001
+          env:
+            - name: VIGILOS_LINE
+              value: "cursor"
+            - name: GEMINI_API_KEY
+              value: "REEMPLAZAR_CON_LLAVE_REAL"
+            - name: OPENAI_API_KEY
+              value: "REEMPLAZAR_CON_LLAVE_REAL"
+            - name: BRIGHT_DATA_TOKEN
+              value: "REEMPLAZAR_CON_LLAVE_REAL"
+            - name: BRIGHT_DATA_CUSTOMER_ID
+              value: "REEMPLAZAR_CON_LLAVE_REAL"
+            - name: BRIGHT_DATA_ZONE
+              value: "web_unlocker1"
+            - name: BRIGHT_DATA_SERP_ZONE
+              value: "serp_api1"
+            - name: BRIGHT_DATA_RESIDENTIAL_ZONE
+              value: "residential"
+            - name: BRIGHT_DATA_SANDBOX
+              value: "true"
+            - name: VIGILOS_CLOUD_DB_HOST
+              value: "db.rbxfajwntdfluksybdhe.supabase.co"
+            - name: DATABASE_URL
+              value: "postgresql://postgres:REEMPLAZAR_PASSWORD@db.cbkdvwqoszqercmrjygh.supabase.co:5432/postgres"
+            - name: REMOTE_DATABASE_URL
+              value: "postgresql://postgres:REEMPLAZAR_PASSWORD@db.cbkdvwqoszqercmrjygh.supabase.co:5432/postgres"
+            - name: LOCAL_BRIDGE_URL
+              value: "http://localhost:8081"
+            - name: BAND_API_KEY
+              value: "REEMPLAZAR"
+            - name: BAND_AGENT_UUID
+              value: "d153a736-baa6-459f-a7a3-948a2eb9b700"
+            - name: BAND_AGENT_HANDLE
+              value: "@rafagye/ralphi-ia"
+            - name: VIGILOS_PUBLIC_URL
+              value: "https://vigilos-backend-mpatabmcba-uc.a.run.app"

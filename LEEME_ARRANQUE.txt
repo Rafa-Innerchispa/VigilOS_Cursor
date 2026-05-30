@@ -1,0 +1,35 @@
+VigilOS_Cursor — SOLO use estos 3 archivos en la raiz del proyecto:
+
+  iniciar_vigilos_cursor.bat   → enciende todo SIN ventanas CMD (segundo plano)
+  reiniciar_vigilos_cursor.bat → apaga y vuelve a encender
+  apagar_vigilos_cursor.bat    → apaga backend, frontend y bridge (use esto, no cierre ventanas)
+
+URL de la aplicacion:  http://localhost:5175
+
+DATOS LOCALES (persisten al cerrar):
+  backend\vigilos_cursor.db  — visitantes, activos "dentro", fotos, etc.
+  La garita SIEMPRE lee este archivo. Supabase es copia (sync), no reemplaza la pantalla.
+Antigravity (carpeta paralela): http://localhost:5173 — no mezclar puertos
+
+Arranque en segundo plano:
+  - Los servicios corren ocultos; logs en la carpeta logs\ (backend.log, frontend.log, bridge.log)
+  - Para ver errores: abra esos archivos con el Bloc de notas
+  - Modo depuracion con ventanas CMD: scripts\iniciar_vigilos_cursor.bat debug
+
+NO use "iniciar_vigilos.bat" (eliminado; causaba confusion).
+
+Si el bridge dice "VigilOS_Cloud" en el error de pip:
+  scripts\reparar_venv_cursor.bat   (una vez)
+  luego iniciar_vigilos_cursor.bat
+
+Si el navegador dice "failed to fetch":
+  - Abra http://localhost:8001/health (debe decir ok)
+  - En login use boton "Local :8001" si aparece
+  - F12 -> Application -> borre vigilos_api_url si apunta a run.app
+
+Si antes abrio VigilOS_Cloud (otra carpeta), ejecute primero:
+  apagar_vigilos_cursor.bat
+  scripts\detener_vigilos_cursor.bat --todo
+
+Primera vez o si falla:
+  scripts\preparar_entorno_cursor.bat

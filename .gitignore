@@ -1,0 +1,39 @@
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+!.env.cursor.example
+!frontend/.env.development
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.db
+backend/vigilos.db
+backend/vigilos_cursor.db
+backend/temp_*.jpg
+backend/*.db-journal
+backend/.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE / OS
+.idea/
+.vscode/
+*.log
+*.pyc
+Thumbs.db
+Desktop.ini
+
+# Build / cache
+*.egg-info/
+.coverage
+htmlcov/
+
+# Copias de seguridad locales de la BD
+backups/
+logs/
